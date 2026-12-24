@@ -377,11 +377,11 @@ easier to finish and to explain.
 
 ## References
 
-1. W3C, *XHTML 1.0: The Extensible HyperText Markup Language (Second Edition)*, W3C Recommendation, 2002. https://www.w3.org/TR/xhtml1/
-2. W3C, *Cascading Style Sheets (CSS) Snapshot and Media Queries*. https://www.w3.org/Style/CSS/
-3. MDN Web Docs, *JavaScript, Fetch API, DOMParser, and Regular Expressions*. https://developer.mozilla.org/
-4. The PHP Group, *PHP Manual: PDO, password_hash/password_verify, Sessions*. https://www.php.net/manual/en/
-5. Oracle, *MySQL 8.0 Reference Manual: InnoDB, Foreign Keys*. https://dev.mysql.com/doc/refman/8.0/en/
-6. Apache Friends, *XAMPP (Apache + MariaDB/MySQL + PHP + phpMyAdmin)*. https://www.apachefriends.org/
-7. Food photography downloaded into `images/` for offline use (hero/banner photography from Pexels, https://www.pexels.com/; the 7alteta Family Bucket photo has our logo added to the bucket).
-8. Object Management Group, *OMG Unified Modeling Language (UML) Specification*. https://www.omg.org/spec/UML/
+1. W3C, *XHTML 1.0 (Second Edition)*, W3C Recommendation, 2002. https://www.w3.org/TR/xhtml1/
+2. W3C, *Cascading Style Sheets (CSS)*. https://www.w3.org/Style/CSS/
+3. MDN Web Docs, *JavaScript and Fetch API*. https://developer.mozilla.org/
+4. The PHP Group, *PHP Manual (PDO, sessions)*. https://www.php.net/manual/en/
+5. Oracle, *MySQL 8.0 Reference Manual*. https://dev.mysql.com/doc/refman/8.0/en/
+6. Apache Friends, *XAMPP*. https://www.apachefriends.org/
+7. Food photography in `images/` (hero/banner from Pexels; Family Bucket photo has our logo added).
+8. Object Management Group, *UML Specification*. https://www.omg.org/spec/UML/
