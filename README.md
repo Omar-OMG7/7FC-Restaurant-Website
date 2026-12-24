@@ -9,7 +9,28 @@ kitchen stages, manage the menu, reservations and tables.
 We used XHTML, external CSS, JavaScript, AJAX (JSON and XML), PHP
 and MySQL, as required in the CNC111 project at E-JUST.
 
-Team: 320250030 Omar Ahmed Abdellah, 320250056 Mohamed Hany.
+![7FC welcome page](images/screenshot.png)
+
+## Features
+
+- Menu with categories, search and a hover panel for each dish
+- Cart and checkout for delivery, dine-in or pickup
+- Saved delivery addresses and delivery fees by area
+- Automatic table assignment with a floor plan
+- Live order tracking through the kitchen stages
+- Guest reviews with star ratings
+- Staff login with dashboard, kitchen board, menu manager,
+  reservations and tables
+- Light and dark mode, works on phones
+
+## Built with
+
+XHTML 1.0, CSS, JavaScript (AJAX with JSON and XML), PHP and
+MySQL. No frameworks.
+
+## Authors
+
+320250030 Omar Ahmed Abdellah and 320250056 Mohamed Hany.
 
 Project materials: https://github.com/Omar-OMG7/7FC-Restaurant-Website
 
