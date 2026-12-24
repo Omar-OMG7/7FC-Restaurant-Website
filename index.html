@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!--
+    7FC - 7alteta Fried Chicken
+    One page, hash-routed sections: #welcome #menu #reviews
+    #checkout #track #staff-login #staff
+    Style is in css/style.css, behaviour in js/validation.js and
+    js/app.js. Data comes from api.php (JSON, and XML for the special).
+-->
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>7FC - 7alteta Fried Chicken</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
+    <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <script type="text/javascript" src="js/theme.js"></script>
+</head>
+<body>
+    <div id="site-header">
+        <button type="button" id="brand" class="brand">
+            <img class="logo" src="images/logo.png" alt="7alteta Fried Chicken logo" />
+            <span class="brand-name">7alteta Fried Chicken</span>
+        </button>
+        <div class="nav">
+            <button type="button" class="nav-btn" data-page="menu">Menu</button>
+            <button type="button" class="nav-btn" data-page="reviews">Reviews</button>
+            <button type="button" class="nav-btn" data-page="track">Track Order</button>
+            <button type="button" id="nav-cart" class="nav-btn cart-btn">Cart (0)</button>
+            <button type="button" id="theme-btn" class="nav-btn">Dark</button>
+            <button type="button" class="nav-btn staff-btn" data-page="staff-login">Staff Member?</button>
+        </div>
+    </div>
+
+    <!-- Welcome -->
+    <div id="page-welcome" class="page">
+        <div class="hero">
+            <img class="hero-logo" src="images/logo.png" alt="7alteta Fried Chicken logo" />
+            <p class="hero-tag">FRESH &#8226; CRISPY &#8226; MADE TO ORDER</p>
+            <h1>Welcome to<br />7alteta Fried Chicken</h1>
+            <p class="hero-text">Order signature crispy chicken, explore
+                Today&#8217;s Special, reserve your dine-in table
+                automatically, or track your order live from our kitchen.</p>
+            <div class="hero-actions">
+                <button type="button" class="btn primary big" data-page="menu">Explore Menu &amp; Order</button>
+                <button type="button" class="btn big" data-page="reviews">See Guest Reviews</button>
+            </div>
+            <div class="entry-choices">
+                <button type="button" class="entry-card" data-page="menu">
+                    <span class="entry-title">I am a Customer</span>
+                    <span class="entry-text">Browse the menu, order for dine-in, pickup or delivery, and reserve a table.</span>
+                </button>
+                <button type="button" class="entry-card staff" data-page="staff-login">
+                    <span class="entry-title">I am Staff</span>
+                    <span class="entry-text">Kitchen Display, Menu Manager, reservations and tables.</span>
+                </button>
+            </div>
+        </div>
+        <div class="section">
+            <div id="special-banner" class="special"></div>
+            <div class="cards">
+                <div class="card"><h3>Delivery, Dine-In or Pickup</h3>
+                    <p>Choose how you want it at checkout. Save your delivery
+                        addresses for next time - fees from EGP 20 by area.</p></div>
+                <div class="card"><h3>Auto Table Assignment</h3>
+                    <p>Tell us your chairs, date and time - the system assigns
+                        the best free table automatically, even combining two
+                        for big groups.</p></div>
+                <div class="card"><h3>Live Order Tracker</h3>
+                    <p>Follow your order from New to Frying, Packing, Ready
+                        and Served, updated live from the kitchen.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu -->
+    <div id="page-menu" class="page hidden">
+        <div class="section">
+            <div class="page-head">
+                <div><h2>Customer Menu</h2>
+                    <p class="intro">Hover over any dish to enlarge it and
+                        reveal its story. Click to add it to your cart.</p></div>
+                <div class="head-actions">
+                    <button type="button" class="btn" data-page="reviews">Reviews Page</button>
+                    <button type="button" class="btn primary" id="menu-cart-btn">Open Cart (0)</button>
+                </div>
+            </div>
+            <div id="special-banner-menu" class="special"></div>
+            <div class="menu-tools">
+                <label for="menu-search">Search the menu</label>
+                <input type="text" id="menu-search" />
+                <div id="category-pills" class="pills"></div>
+            </div>
+            <div id="menu-grid" class="menu-grid"></div>
+            <p id="menu-empty" class="hidden">No dishes match your search.</p>
+        </div>
+    </div>
+
+    <!-- Reviews -->
+    <div id="page-reviews" class="page hidden">
+        <div class="section narrow">
+            <h2>Guest Reviews</h2>
+            <p class="intro">Average rating: <strong id="reviews-average">-</strong></p>
+            <div id="reviews-list"></div>
+            <form id="review-form" class="panel" action="#" method="post">
+                <h3>Write a review</h3>
+                <label for="review-name">Your name</label>
+                <input type="text" id="review-name" />
+                <p class="error" id="err-review-name"></p>
+                <label>Stars</label>
+                <div id="star-picker" class="stars"></div>
+                <p class="error" id="err-review-stars"></p>
+                <label for="review-comment">Comment</label>
+                <textarea id="review-comment" rows="3" cols="40"></textarea>
+                <button type="submit" class="btn primary">Send Review</button>
+                <p class="result" id="review-result"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Checkout -->
+    <div id="page-checkout" class="page hidden">
+        <div class="section">
+            <h2>Checkout - Choose Order Type</h2>
+            <p class="intro">Review your cart summary and select Delivery,
+                Dine-In or Pickup.</p>
+            <div class="two-col">
+                <div class="panel"><h3>Your Order Summary</h3>
+                    <div id="checkout-items"></div>
+                    <div id="checkout-totals" class="totals"></div>
+                    <p class="hint">Delivery fee (if any) is calculated by
+                        the server from your area.</p></div>
+                <div class="choice-stack" id="type-choices">
+                    <button type="button" class="choice-card" data-type="delivery">
+                        <span class="choice-icon">&#128757;</span>
+                        <span><span class="choice-title">Delivery</span>
+                        <span class="choice-desc">Use a saved address or enter custom delivery instructions.</span></span>
+                    </button>
+                    <button type="button" class="choice-card" data-type="dine_in">
+                        <span class="choice-icon">&#127869;</span>
+                        <span><span class="choice-title">Dine-In</span>
+                        <span class="choice-desc">Pick chairs, name, date &amp; time. We assign a free table automatically.</span></span>
+                    </button>
+                    <button type="button" class="choice-card" data-type="pickup">
+                        <span class="choice-icon">&#128717;</span>
+                        <span><span class="choice-title">Pickup</span>
+                        <span class="choice-desc">Order ahead and collect at the counter in about 20 minutes.</span></span>
+                    </button>
+                </div>
+            </div>
+            <form id="checkout-form" class="panel" action="#" method="post">
+                <h3 id="checkout-title">Delivery Details</h3>
+                <label for="co-name">Customer Name</label>
+                <input type="text" id="co-name" />
+                <p class="error" id="err-co-name"></p>
+                <label for="co-phone">Mobile number</label>
+                <input type="text" id="co-phone" />
+                <p class="hint">Egyptian mobile, e.g. 01012345678 - saved
+                    addresses are looked up by this number.</p>
+                <p class="error" id="err-co-phone"></p>
+
+                <div id="delivery-fields">
+                    <h3>Saved Addresses</h3>
+                    <p class="hint">Enter your mobile number above and
+                        addresses saved for it will appear here. Click one
+                        to auto-fill.</p>
+                    <div id="saved-addresses"><p class="hint">No saved addresses loaded yet.</p></div>
+                    <div class="grid-2">
+                        <div><label for="co-label">Address Label</label>
+                            <select id="co-label">
+                                <option value="Home">Home</option>
+                                <option value="Work">Work</option>
+                                <option value="Other">Other</option>
+                            </select></div>
+                        <div><label for="co-area">Delivery area</label>
+                            <select id="co-area"></select>
+                            <p class="error" id="err-co-area"></p></div>
+                    </div>
+                    <label for="co-street">Street</label>
+                    <input type="text" id="co-street" />
+                    <p class="error" id="err-co-street"></p>
+                    <div class="grid-3">
+                        <div><label for="co-building">Building</label>
+                            <input type="text" id="co-building" />
+                            <p class="error" id="err-co-building"></p></div>
+                        <div><label for="co-floor">Floor (optional)</label>
+                            <input type="text" id="co-floor" /></div>
+                        <div><label for="co-apartment">Apartment (optional)</label>
+                            <input type="text" id="co-apartment" /></div>
+                    </div>
+                    <label for="co-landmark">Landmark (optional)</label>
+                    <input type="text" id="co-landmark" />
+                    <p class="hint">e.g. next to E-JUST gate, opposite the pharmacy</p>
+                    <label for="co-notes">Delivery Instructions (optional)</label>
+                    <textarea id="co-notes" rows="2" cols="40"></textarea>
+                    <label class="check-label"><input type="checkbox" id="co-save" />
+                        Save this address for next time</label>
+                </div>
+
+                <div id="dinein-fields" class="hidden">
+                    <div class="grid-3">
+                        <div><label for="co-guests">Number of chairs / guests</label>
+                            <input type="text" id="co-guests" />
+                            <p class="error" id="err-co-guests"></p></div>
+                        <div><label for="co-date">Date</label>
+                            <input type="text" id="co-date" />
+                            <p class="error" id="err-co-date"></p></div>
+                        <div><label for="co-time">Time</label>
+                            <input type="text" id="co-time" />
+                            <p class="error" id="err-co-time"></p></div>
+                    </div>
+                    <p class="result" id="table-preview"></p>
+                    <div class="floor-labels"><span>Entrance</span><span>Kitchen</span><span>Drinks Bar</span></div>
+                    <div id="floor-plan" class="floor"></div>
+                    <p class="hint"><span class="swatch available"></span> Available
+                        <span class="swatch reserved"></span> Reserved
+                        <span class="swatch occupied"></span> Occupied</p>
+                </div>
+                <p id="pickup-note" class="hint hidden">Your order will be
+                    ready at the counter in about 20 minutes.</p>
+                <button type="submit" class="btn primary big" id="place-order">Place Delivery Order</button>
+                <p class="result" id="checkout-result"></p>
+            </form>
+            <div id="confirmation" class="panel hidden"></div>
+        </div>
+    </div>
+
+    <!-- Track order -->
+    <div id="page-track" class="page hidden">
+        <div class="section narrow">
+            <h2>Track Your Order</h2>
+            <form id="track-form" class="panel" action="#" method="post">
+                <label for="track-id">Order number</label>
+                <input type="text" id="track-id" />
+                <p class="error" id="err-track-id"></p>
+                <label for="track-phone">Mobile number used in the order</label>
+                <input type="text" id="track-phone" />
+                <p class="error" id="err-track-phone"></p>
+                <button type="submit" class="btn primary">Track</button>
+                <p class="result" id="track-result"></p>
+            </form>
+            <div id="track-status" class="panel hidden"></div>
+        </div>
+    </div>
+
+    <!-- Staff login -->
+    <div id="page-staff-login" class="page hidden">
+        <div class="section narrow">
+            <h2>Staff Login</h2>
+            <form id="login-form" class="panel" action="#" method="post">
+                <label for="login-user">Username</label>
+                <input type="text" id="login-user" />
+                <label for="login-pass">Password</label>
+                <input type="password" id="login-pass" />
+                <button type="submit" class="btn primary">Log In</button>
+                <p class="result" id="login-result"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Staff panel -->
+    <div id="page-staff" class="page hidden">
+        <div class="section">
+            <div class="staff-head">
+                <div><h2>Staff Operations Portal</h2>
+                    <p class="intro">Shared Kitchen Display Board &amp; Live
+                        Menu Price/Availability Control.</p></div>
+                <button type="button" id="logout-btn" class="btn">Log Out</button>
+            </div>
+            <div id="stat-cards" class="stat-cards"></div>
+            <div class="pills" id="staff-tabs">
+                <button type="button" class="pill staff-tab" data-tab="kitchen">Kitchen Board</button>
+                <button type="button" class="pill staff-tab" data-tab="menu">Menu Manager</button>
+                <button type="button" class="pill staff-tab" data-tab="reservations">Reservations</button>
+                <button type="button" class="pill staff-tab" data-tab="tables">Tables</button>
+                <button type="button" class="pill staff-tab" data-tab="reviews">Reviews</button>
+            </div>
+            <div id="staff-kitchen"><h3>Live Kitchen Orders</h3><div id="kitchen-list"></div></div>
+            <div id="staff-menu" class="hidden">
+                <h3>Manage Menu Prices, Stock &amp; Today&#8217;s Special</h3>
+                <div id="staff-menu-list"></div>
+                <form id="dish-form" class="panel" action="#" method="post">
+                    <h3 id="dish-form-title">Add New Menu Item</h3>
+                    <input type="hidden" id="dish-id" value="" />
+                    <div class="grid-2">
+                        <div><label for="dish-name">Dish Name</label>
+                            <input type="text" id="dish-name" /></div>
+                        <div><label for="dish-category">Category</label>
+                            <select id="dish-category">
+                                <option value="Fried Chicken">Fried Chicken</option>
+                                <option value="Burgers">Burgers</option>
+                                <option value="Sides">Sides</option>
+                                <option value="Drinks">Drinks</option>
+                            </select></div>
+                    </div>
+                    <label for="dish-price">Price (EGP)</label>
+                    <input type="text" id="dish-price" />
+                    <label for="dish-description">Description</label>
+                    <textarea id="dish-description" rows="2" cols="40"></textarea>
+                    <label for="dish-story">Brief story / background (hover panel)</label>
+                    <textarea id="dish-story" rows="2" cols="40"></textarea>
+                    <label for="dish-ingredients">Ingredients (hover panel)</label>
+                    <input type="text" id="dish-ingredients" />
+                    <label for="dish-image">Photo file (optional)</label>
+                    <input type="text" id="dish-image" />
+                    <p class="hint">A file in images/menu/, e.g.
+                        images/menu/classic-crunch-burger.jpg</p>
+                    <label class="check-label"><input type="checkbox" id="dish-spicy" /> Spicy</label>
+                    <label class="check-label"><input type="checkbox" id="dish-popular" /> Popular</label>
+                    <button type="submit" class="btn primary" id="dish-submit">Add Dish</button>
+                    <button type="button" class="btn hidden" id="dish-cancel">Cancel edit</button>
+                    <p class="result" id="dish-result"></p>
+                </form>
+            </div>
+            <div id="staff-reservations" class="hidden"><h3>Reservations</h3><div id="reservations-list"></div></div>
+            <div id="staff-tables" class="hidden"><h3>Tables</h3><div id="tables-list"></div></div>
+            <div id="staff-reviews" class="hidden"><h3>Guest Reviews (moderation)</h3><div id="staff-reviews-list"></div></div>
+        </div>
+    </div>
+
+    <!-- Cart drawer -->
+    <div id="cart-overlay" class="hidden"></div>
+    <div id="cart-drawer" class="hidden">
+        <div class="cart-head"><h2>Your Cart</h2>
+            <button type="button" id="cart-close" class="btn">Close</button></div>
+        <div id="cart-items"></div>
+        <div id="cart-totals" class="totals"></div>
+        <button type="button" id="cart-checkout" class="btn primary big">Go to Checkout</button>
+    </div>
+    <button type="button" id="floating-cart" class="hidden">Cart (0)</button>
+    <div id="toast" class="hidden"></div>
+
+    <div id="site-footer">
+        <img class="footer-logo" src="images/logo.png" alt="7alteta Fried Chicken logo" />
+        <p>7alteta Fried Chicken &#183; Open daily 10:00-23:30 &#183; Hotline: 01111900407</p>
+        <p class="footer-small">Fresh fried chicken, burgers and sides - dine in, pickup or delivery.</p>
+    </div>
+
+    <script type="text/javascript" src="js/validation.js"></script>
+    <script type="text/javascript" src="js/app.js"></script>
+</body>
+</html>
